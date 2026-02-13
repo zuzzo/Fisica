@@ -1,0 +1,146 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/bar_oscillator.gd" id="1_bar"]
+[ext_resource type="Script" path="res://scripts/ball.gd" id="2_ball"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1200, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(40, 720)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ball"]
+radius = 28.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ball"]
+friction = 0.6
+bounce = 0.25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track"]
+bg_color = Color(0.152941, 0.160784, 0.207843, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_center"]
+bg_color = Color(0.101961, 0.109804, 0.141176, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.890196, 0.913725, 0.94902, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icon"]
+bg_color = Color(0.219608, 0.741176, 0.968627, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Background" type="Polygon2D" parent="World"]
+color = Color(0.054902, 0.0666667, 0.101961, 1)
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
+
+[node name="Floor" type="StaticBody2D" parent="World"]
+position = Vector2(640, 640)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="FloorVisual" type="Polygon2D" parent="World/Floor"]
+color = Color(0.207843, 0.243137, 0.313726, 1)
+polygon = PackedVector2Array(-600, -24, 600, -24, 600, 24, -600, 24)
+
+[node name="LeftWall" type="StaticBody2D" parent="World"]
+position = Vector2(20, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="World"]
+position = Vector2(1260, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Ball" type="RigidBody2D" parent="World"]
+position = Vector2(520, 588)
+mass = 1.0
+physics_material_override = SubResource("PhysicsMaterial_ball")
+linear_damp = 0.05
+angular_damp = 0.05
+script = ExtResource("2_ball")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ball"]
+shape = SubResource("CircleShape2D_ball")
+
+[node name="BallVisual" type="Polygon2D" parent="World/Ball"]
+color = Color(0.219608, 0.741176, 0.968627, 1)
+polygon = PackedVector2Array(28, 0, 27.0459, 7.24693, 24.2487, 14, 19.799, 19.799, 14, 24.2487, 7.24693, 27.0459, 0, 28, -7.24693, 27.0459, -14, 24.2487, -19.799, 19.799, -24.2487, 14, -27.0459, 7.24693, -28, 0, -27.0459, -7.24693, -24.2487, -14, -19.799, -19.799, -14, -24.2487, -7.24693, -27.0459, 0, -28, 7.24693, -27.0459, 14, -24.2487, 19.799, -19.799, 24.2487, -14, 27.0459, -7.24693)
+
+[node name="BallHighlight" type="Polygon2D" parent="World/Ball"]
+position = Vector2(-9, -10)
+color = Color(0.866667, 0.968627, 1, 0.9)
+polygon = PackedVector2Array(7, 0, 6.06218, 3.5, 3.5, 6.06218, 0, 7, -3.5, 6.06218, -6.06218, 3.5, -7, 0, -6.06218, -3.5, -3.5, -6.06218, 0, -7, 3.5, -6.06218, 6.06218, -3.5)
+
+[node name="UiLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="UiLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Hint" type="Label" parent="UiLayer/HUD"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 1020.0
+offset_bottom = 44.0
+text = "Test fisica 2D laterale: pallina + piano. Tasto destro/sinistro controllano la barra in basso."
+
+[node name="BarWidget" type="Control" parent="UiLayer/HUD"]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 612.0
+offset_right = 1090.0
+offset_bottom = 692.0
+script = ExtResource("1_bar")
+bar_track_path = NodePath("Track")
+icon_path = NodePath("Icon")
+
+[node name="Track" type="Panel" parent="UiLayer/HUD/BarWidget"]
+layout_mode = 0
+offset_top = 28.0
+offset_right = 900.0
+offset_bottom = 52.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_track")
+
+[node name="CenterCircle" type="Panel" parent="UiLayer/HUD/BarWidget"]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 4.0
+offset_right = 476.0
+offset_bottom = 56.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_center")
+
+[node name="Icon" type="Panel" parent="UiLayer/HUD/BarWidget"]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 12.0
+offset_right = 468.0
+offset_bottom = 48.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_icon")
